@@ -1,21 +1,21 @@
 class Solution:
     def maxVowels(self, s: str, k: int) -> int:
-        vowels = set("aeiou")
-        n = len(s)
+        Vowel = {"a","e","i","o","u"}
+        count = 0
+        result = []
 
-        result = 0
-        for i in range(0,k):
-            if s[i] in vowels:
-                result += 1
-        max_result = result
-        for i in range(1,n-k+1):
-            if s[i-1] in vowels:
-                result -= 1
-            if s[i+k-1] in vowels:
-                result += 1
+        for j in range(k):
+            if s[j] in Vowel:
+                count += 1
+            result.append(count)
 
-            if result > max_result:
-                max_result = result
-        return max_result
+        for i in range(k,len(s)):
+            if s[i] in Vowel:
+                count += 1
+            if s[i-k] in Vowel:
+                count -= 1
+            result.append(count)
+        
+        return max(result)
 
         
